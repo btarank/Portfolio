@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taranjeet Kaur — AI/ML Engineer</title>
+<meta name="description" content="Taranjeet Kaur — AI/ML Engineer building RAG, multi-agent systems, and production ML pipelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0C11;
+    --bg-rise:#10131B;
+    --panel:#12151E;
+    --panel-hover:#161A24;
+    --ink:#F2F3F1;
+    --muted:#8B909B;
+    --muted-dim:#5C6069;
+    --accent:#6E8CFF;
+    --accent-bright:#8CA3FF;
+    --accent-soft:rgba(110,140,255,0.10);
+    --accent-line:rgba(110,140,255,0.35);
+    --warm:#F0B26B;
+    --line:#1E212B;
+    --line-soft:#181B24;
+    --mono:'JetBrains Mono', monospace;
+    --display:'Space Grotesk', sans-serif;
+    --body:'Inter', sans-serif;
+    --maxw:900px;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(110,140,255,0.08), transparent 60%),
+      radial-gradient(900px 500px at 100% 10%, rgba(240,178,107,0.05), transparent 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent); color:#0A0C11;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--accent); outline-offset:3px; border-radius:2px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* reveal-on-scroll */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s var(--ease), transform .7s var(--ease);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal-stagger > *{opacity:0; transform:translateY(14px); transition:opacity .5s var(--ease), transform .5s var(--ease);}
+  .reveal-stagger.in > *{opacity:1; transform:translateY(0);}
+
+  /* progress bar */
+  #progressBar{
+    position:fixed; top:0; left:0; height:2px; width:0%;
+    background:linear-gradient(90deg, var(--accent), var(--warm));
+    z-index:100; transition:width .1s linear;
+  }
+
+  /* NAV */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,12,17,0.72);
+    backdrop-filter:blur(10px) saturate(140%);
+    border-bottom:1px solid var(--line-soft);
+  }
+  nav{
+    max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:var(--mono); font-size:14px; letter-spacing:0.02em; font-weight:500;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:6px; height:6px; border-radius:50%; background:var(--accent); display:inline-block;
+    box-shadow:0 0 0 0 rgba(110,140,255,0.5); animation:pulse 2.4s ease-out infinite;}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(110,140,255,0.45);}
+    70%{box-shadow:0 0 0 7px rgba(110,140,255,0);}
+    100%{box-shadow:0 0 0 0 rgba(110,140,255,0);}
+  }
+  .navlinks{display:flex; gap:30px; font-size:14px; color:var(--muted);}
+  .navlinks a{position:relative; padding:2px 0; transition:color .2s ease;}
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:-3px; width:0; height:1px;
+    background:var(--accent); transition:width .25s var(--ease);
+  }
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a:hover::after{width:100%;}
+  @media (max-width:640px){ .navlinks{gap:16px; font-size:12.5px;} }
+
+  /* HERO */
+  .hero{padding:96px 0 64px; position:relative;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; color:var(--accent);
+    letter-spacing:0.06em; text-transform:uppercase; margin-bottom:22px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--accent);}
+  h1{
+    font-family:var(--display); font-weight:600; font-size:clamp(34px,5.6vw,60px);
+    line-height:1.08; letter-spacing:-0.01em; max-width:780px;
+  }
+  h1 .accent{
+    background:linear-gradient(100deg, var(--accent-bright), var(--warm));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero-sub{
+    margin-top:22px; font-size:17px; color:var(--muted); max-width:600px;
+  }
+  .hero-links{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:13.5px; padding:12px 20px; border-radius:7px;
+    border:1px solid var(--line); transition:all .25s var(--ease); display:inline-flex; align-items:center; gap:8px;
+    position:relative; overflow:hidden;
+  }
+  .btn.primary{background:var(--ink); color:#0A0C11; border-color:var(--ink);}
+  .btn.primary:hover{background:var(--accent-bright); border-color:var(--accent-bright); transform:translateY(-2px); box-shadow:0 8px 24px -8px rgba(110,140,255,0.5);}
+  .btn.ghost{color:var(--ink);}
+  .btn.ghost:hover{border-color:var(--accent); transform:translateY(-2px); background:var(--accent-soft);}
+
+  /* SIGNATURE: retrieval console */
+  .console{
+    margin-top:56px; border:1px solid var(--line); border-radius:12px;
+    background:linear-gradient(180deg, var(--panel), var(--bg-rise)); overflow:hidden; max-width:660px;
+    box-shadow:0 20px 60px -30px rgba(0,0,0,0.6);
+    transition:border-color .3s ease;
+  }
+  .console:hover{border-color:var(--accent-line);}
+  .console-head{
+    display:flex; align-items:center; gap:8px; padding:12px 16px;
+    border-bottom:1px solid var(--line); background:rgba(255,255,255,0.015);
+  }
+  .console-head span{width:8px; height:8px; border-radius:50%; background:var(--line-soft);}
+  .console-head .label{
+    font-family:var(--mono); font-size:11.5px; color:var(--muted-dim); margin-left:6px;
+  }
+  .console-body{padding:22px; font-family:var(--mono); font-size:13.5px;}
+  .console-line{display:flex; gap:10px; color:var(--muted); min-height:20px;}
+  .console-line .prompt{color:var(--accent); flex-shrink:0;}
+  #typedQuery{color:var(--ink); white-space:pre;}
+  .cursor{display:inline-block; width:7px; height:14px; background:var(--accent); margin-left:2px; animation:blink 1s step-end infinite; vertical-align:text-bottom;}
+  @keyframes blink{50%{opacity:0;}}
+  .results{margin-top:14px; display:flex; flex-direction:column; gap:8px;}
+  .result-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:10px 13px; background:rgba(255,255,255,0.02); border:1px solid var(--line-soft); border-radius:7px; font-size:12.5px;
+    opacity:0; transform:translateX(-8px); transition:opacity .45s var(--ease), transform .45s var(--ease), border-color .2s ease;
+  }
+  .result-row.show{opacity:1; transform:translateX(0);}
+  .result-row:hover{border-color:var(--accent-line);}
+  .result-row .score{color:var(--accent-bright); font-weight:500;}
+
+  /* SECTIONS */
+  section{padding:68px 0; border-top:1px solid var(--line-soft);}
+  .section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:38px;}
+  .section-num{font-family:var(--mono); font-size:12.5px; color:var(--accent);}
+  h2{font-family:var(--display); font-weight:600; font-size:27px; letter-spacing:-0.01em;}
+
+  /* ABOUT */
+  .about-text{max-width:680px; font-size:16px; color:#C4C7CD;}
+  .about-text p + p{margin-top:14px;}
+  .edu{
+    margin-top:28px; padding:18px 20px; border:1px solid var(--line); border-radius:9px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:14px;
+    background:var(--panel); transition:border-color .25s ease;
+  }
+  .edu:hover{border-color:var(--accent-line);}
+  .edu .school{font-weight:600;}
+  .edu .meta{color:var(--muted); font-family:var(--mono); font-size:12.5px;}
+
+  /* EXPERIENCE timeline */
+  .timeline-item{display:flex; gap:24px; padding-bottom:6px;}
+  .timeline-marker{
+    display:flex; flex-direction:column; align-items:center; flex-shrink:0; width:16px;
+  }
+  .timeline-marker .node{width:9px; height:9px; border-radius:50%; background:var(--accent); margin-top:6px;
+    box-shadow:0 0 0 4px var(--accent-soft);}
+  .timeline-marker .stem{flex:1; width:1px; background:var(--line); margin-top:6px;}
+  .timeline-content{padding-bottom:36px;}
+  .role-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:baseline;}
+  .role{font-family:var(--display); font-weight:600; font-size:18px;}
+  .role-dates{font-family:var(--mono); font-size:12px; color:var(--muted);}
+  .company-line{color:var(--muted); font-size:14px; margin-top:2px;}
+  ul.bullets{margin-top:14px; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:9px;}
+  ul.bullets li{position:relative; padding-left:18px; font-size:14.5px; color:#B9BCC3;}
+  ul.bullets li::before{content:'—'; position:absolute; left:0; color:var(--accent);}
+
+  /* PROJECTS */
+  .projects-grid{display:flex; flex-direction:column; gap:18px;}
+  .project-card{
+    border:1px solid var(--line); border-radius:12px; padding:28px; background:var(--panel);
+    transition:border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease), background .3s ease;
+  }
+  .project-card:hover{
+    border-color:var(--accent-line); transform:translateY(-4px);
+    box-shadow:0 24px 48px -24px rgba(110,140,255,0.25);
+    background:var(--panel-hover);
+  }
+  .project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap;}
+  .project-title{font-family:var(--display); font-weight:600; font-size:19px;}
+  .match{
+    font-family:var(--mono); font-size:11px; color:var(--accent-bright); background:var(--accent-soft);
+    padding:5px 10px; border-radius:20px; white-space:nowrap; border:1px solid var(--accent-line);
+  }
+  .stack-row{display:flex; flex-wrap:wrap; gap:7px; margin:14px 0 16px;}
+  .chip{
+    font-family:var(--mono); font-size:11px; color:var(--muted); border:1px solid var(--line);
+    padding:4px 10px; border-radius:20px; transition:border-color .2s ease, color .2s ease;
+  }
+  .chip:hover{border-color:var(--accent-line); color:var(--ink);}
+  .project-card ul.bullets li{font-size:14px;}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:28px 40px;}
+  @media (max-width:640px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-cat h3{
+    font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--muted-dim); margin-bottom:11px;
+  }
+  .skill-tags{display:flex; flex-wrap:wrap; gap:7px;}
+
+  /* CERTS */
+  .cert-row{display:flex; justify-content:space-between; padding:14px 4px; border-bottom:1px solid var(--line-soft); font-size:14.5px; flex-wrap:wrap; gap:6px; transition:padding-left .2s ease;}
+  .cert-row:hover{padding-left:8px;}
+  .cert-row:last-child{border-bottom:none;}
+  .cert-issuer{color:var(--muted); font-size:13px;}
+  .cert-year{font-family:var(--mono); font-size:12.5px; color:var(--muted);}
+
+  /* CONTACT */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+  @media (max-width:720px){ .contact-grid{grid-template-columns:1fr; gap:32px;} }
+  .contact-links{display:flex; flex-direction:column; gap:14px;}
+  .contact-link{
+    display:flex; align-items:center; gap:12px; padding:14px 15px; border:1px solid var(--line);
+    border-radius:9px; font-size:14px; background:var(--panel); transition:border-color .25s ease, transform .25s var(--ease);
+  }
+  .contact-link:hover{border-color:var(--accent-line); transform:translateX(4px);}
+  .contact-link .k{font-family:var(--mono); font-size:11px; color:var(--muted-dim); width:52px; flex-shrink:0;}
+
+  form{display:flex; flex-direction:column; gap:14px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  label{font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted-dim);}
+  input, textarea{
+    font-family:var(--body); font-size:14px; padding:12px 14px; border:1px solid var(--line);
+    border-radius:8px; background:var(--panel); color:var(--ink); resize:vertical;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  input:focus, textarea:focus{border-color:var(--accent); background:var(--panel-hover);}
+  input.invalid, textarea.invalid{border-color:#E1685B;}
+  .error-msg{font-size:12px; color:#E1685B; min-height:14px; font-family:var(--mono);}
+  .submit-row{display:flex; align-items:center; gap:14px; margin-top:4px;}
+  .form-status{font-size:12.5px; color:var(--muted); font-family:var(--mono);}
+  button.submit{
+    font-family:var(--mono); font-size:13.5px; padding:12px 22px; border-radius:7px;
+    border:1px solid var(--ink); background:var(--ink); color:#0A0C11; cursor:pointer;
+    transition:background .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  button.submit:hover{background:var(--accent-bright); border-color:var(--accent-bright); transform:translateY(-2px); box-shadow:0 8px 24px -8px rgba(110,140,255,0.5);}
+
+  footer{padding:36px 0 52px; text-align:center; color:var(--muted-dim); font-size:12.5px; font-family:var(--mono);}
+</style>
+</head>
+<body>
+
+<div id="progressBar"></div>
+
+<header class="site">
+  <nav>
+    <div class="logo"><span class="dot"></span>Taranjeet Kaur</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow reveal">AI / ML Engineer — Pune, India</div>
+    <h1 class="reveal">I build systems that <span class="accent">retrieve, reason,</span> and act — not demos that only work in a notebook.</h1>
+    <p class="hero-sub reveal">Currently deploying enterprise AI at Siemens. Outside of that: retrieval pipelines, multi-agent systems, and ML products that run in production, not just in a pitch deck.</p>
+    <div class="hero-links reveal">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+      <a class="btn ghost" href="https://github.com/btarank" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+
+    <div class="console reveal" role="img" aria-label="Demo: a search query being matched against Taranjeet's project index">
+      <div class="console-head">
+        <span></span><span></span><span></span>
+        <span class="label">retrieval_index.query()</span>
+      </div>
+      <div class="console-body">
+        <div class="console-line">
+          <span class="prompt">&gt;</span>
+          <span id="typedQuery"></span><span class="cursor" id="cursorEl"></span>
+        </div>
+        <div class="results" id="resultsBox">
+          <div class="result-row"><span>AI Knowledge Assistant — hybrid RAG, FAISS + BM25</span><span class="score">match 0.98</span></div>
+          <div class="result-row"><span>KeepWise — multi-signal attrition inference engine</span><span class="score">match 0.94</span></div>
+          <div class="result-row"><span>Autonomous Agent System — CrewAI planner-executor</span><span class="score">match 0.91</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="section-num">ABOUT</span><h2>Grounded in shipped systems</h2></div>
+      <div class="about-text reveal">
+        <p>I'm an AI/ML engineer finishing my B.Tech in Computer Science, currently working as a Technical Intern at Siemens, where I build enterprise automation — Canvas-based Power Apps wired into SharePoint, Power Automate, and Power BI, plus a Copilot Studio agent with MCP-integrated actions for natural-language querying over live business data.</p>
+        <p>Outside of that, I build the kind of systems that get cited in AI engineering interviews for the right reasons: retrieval pipelines with real latency and relevance numbers, multi-agent architectures with actual dependency handling, and ML models validated on real class imbalance — not toy datasets.</p>
+        <p>I care about the parts of ML that don't show up in a Jupyter notebook demo: chunking strategy, retrieval fusion, token budgets, error handling, and what happens when the input isn't clean.</p>
+      </div>
+      <div class="edu reveal">
+        <div>
+          <div class="school">MIT ADT University, Pune</div>
+          <div class="meta">B.Tech, Computer Science & Engineering</div>
+        </div>
+        <div class="meta">2022 – 2026 · 8.42 CGPA</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="section-num">01</span><h2>Experience</h2></div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-marker"><div class="node"></div><div class="stem"></div></div>
+        <div class="timeline-content">
+          <div class="role-row">
+            <div class="role">Technical Intern, Siemens</div>
+            <div class="role-dates">Apr 2026 — Present</div>
+          </div>
+          <div class="company-line">Pune, India</div>
+          <ul class="bullets">
+            <li>Built a Canvas-based asset and idea management app in Microsoft Power Apps, with SharePoint Lists as the centralized data store across all modules.</li>
+            <li>Developed 4 Power Automate workflows for form processing, record updates, and role-based owner assignment — cutting manual processing effort by ~45%.</li>
+            <li>Implemented multi-stage approval workflows triggered from email-linked forms, cutting approval turnaround by ~35%.</li>
+            <li>Integrated Power BI dashboards for real-time visibility into asset status, ownership, and workflow progress across business units.</li>
+            <li>Built and deployed a Copilot Studio agent with MCP-integrated actions embedded in the Canvas App, enabling natural-language queries over SharePoint data.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="section-num">02</span><h2>Projects</h2></div>
+      <div class="projects-grid">
+
+        <div class="project-card reveal">
+          <div class="project-top">
+            <div class="project-title">AI Knowledge Assistant (RAG)</div>
+            <div class="match">relevance +30%</div>
+          </div>
+          <div class="stack-row">
+            <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">LangChain</span><span class="chip">FAISS</span><span class="chip">Docker</span>
+          </div>
+          <ul class="bullets">
+            <li>Retrieval-augmented QA over PDFs using sentence-transformer embeddings and ChromaDB vector storage.</li>
+            <li>Sentence-boundary-aware chunking (512-token windows, 64-token overlap) with page-level citation metadata.</li>
+            <li>Hybrid retrieval — semantic vector search fused with BM25 via Reciprocal Rank Fusion — for a 30% relevance gain over single-method retrieval.</li>
+            <li>Async FastAPI endpoints for upload, ingestion, SSE streaming responses, and deletion — sub-200ms retrieval latency.</li>
+            <li>Cut prompt token usage 25% through context packing, chunk dedup, and system prompt restructuring.</li>
+          </ul>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-top">
+            <div class="project-title">KeepWise — Attrition Risk Engine</div>
+            <div class="match">80K+ records</div>
+          </div>
+          <div class="stack-row">
+            <span class="chip">Flask</span><span class="chip">XGBoost</span><span class="chip">PyTorch</span><span class="chip">Whisper</span><span class="chip">Pyannote</span><span class="chip">wav2vec2</span><span class="chip">Supabase</span>
+          </div>
+          <ul class="bullets">
+            <li>Soft-voting ensemble (Random Forest + XGBoost + Gradient Boosting, 1:2:1) trained on 80,000+ HR records across 20 scenarios, with SMOTE for class imbalance.</li>
+            <li>18 engineered HR features, evaluated with 5-fold stratified CV ROC-AUC.</li>
+            <li>4-stage per-speaker audio pipeline: Whisper transcription, Pyannote diarization, VADER + TextBlob sentiment, wav2vec2 emotion classification (7 classes).</li>
+            <li>Final risk score blends HR model, sentiment, speech emotion, and acoustic features, with a hard burnout floor of 0.72.</li>
+            <li>Streamed live audio via WebRTC in 30-second chunks, persisting scores to Supabase decoupled from the local SQLite layer.</li>
+          </ul>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-top">
+            <div class="project-title">Autonomous AI Agent System</div>
+            <div class="match">5 agents · 7 phases</div>
+          </div>
+          <div class="stack-row">
+            <span class="chip">LangChain</span><span class="chip">CrewAI</span><span class="chip">Groq (Llama 3.1 70B)</span><span class="chip">REST APIs</span>
+          </div>
+          <ul class="bullets">
+            <li>Multi-agent workflow with 5 specialized agents handling end-to-end research goal execution, no human intervention.</li>
+            <li>Planner-executor architecture that decomposes a single goal into up to 7 subtasks with priority and dependency validation.</li>
+            <li>Combined Groq, Gemini 1.5 Flash, DuckDuckGo Search, and HuggingFace Inference via LangChain function-calling, with retry logic capped at 3 attempts.</li>
+            <li>Automated research over 20K indexed news articles (FAISS, all-MiniLM-L6-v2) at sub-200ms retrieval latency.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="section-num">03</span><h2>Skills</h2></div>
+      <div class="skills-grid">
+        <div class="skill-cat reveal">
+          <h3>Languages</h3>
+          <div class="skill-tags"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">C++</span></div>
+        </div>
+        <div class="skill-cat reveal">
+          <h3>AI & GenAI</h3>
+          <div class="skill-tags"><span class="chip">LLMs (GPT, Claude)</span><span class="chip">Prompt Engineering</span><span class="chip">RAG</span><span class="chip">Embeddings</span><span class="chip">Semantic Search</span><span class="chip">AI Agents</span><span class="chip">MCP</span></div>
+        </div>
+        <div class="skill-cat reveal">
+          <h3>Frameworks</h3>
+          <div class="skill-tags"><span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">LangChain</span><span class="chip">CrewAI</span><span class="chip">LlamaIndex</span></div>
+        </div>
+        <div class="skill-cat reveal">
+          <h3>Microsoft Power Platform</h3>
+          <div class="skill-tags"><span class="chip">Power BI</span><span class="chip">Power Apps</span><span class="chip">Power Automate</span><span class="chip">Copilot Studio</span><span class="chip">SharePoint</span><span class="chip">Dataverse</span></div>
+        </div>
+        <div class="skill-cat reveal">
+          <h3>Databases</h3>
+          <div class="skill-tags"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">FAISS</span></div>
+        </div>
+        <div class="skill-cat reveal">
+          <h3>Tools & Fundamentals</h3>
+          <div class="skill-tags"><span class="chip">Git</span><span class="chip">Docker</span><span class="chip">Postman</span><span class="chip">DSA</span><span class="chip">System Design</span><span class="chip">REST APIs</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certs">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="section-num">04</span><h2>Certifications</h2></div>
+      <div class="reveal">
+        <div class="cert-row">
+          <div><div>AWS Academy Cloud Foundations</div><div class="cert-issuer">Amazon Web Services</div></div>
+          <div class="cert-year">2024</div>
+        </div>
+        <div class="cert-row">
+          <div><div>Microsoft AI & ML Engineering</div><div class="cert-issuer">Coursera</div></div>
+          <div class="cert-year">2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head reveal"><span class="section-num">05</span><h2>Contact</h2></div>
+      <div class="contact-grid">
+        <div class="contact-links reveal">
+          <a class="contact-link" href="mailto:taranbaatth@gmail.com"><span class="k">email</span> taranbaatth@gmail.com</a>
+          <a class="contact-link" href="https://github.com/btarank" target="_blank" rel="noopener noreferrer"><span class="k">github</span> github.com/btarank</a>
+          <a class="contact-link" href="https://www.linkedin.com/in/taranjeet-kaur-95521b256/" target="_blank" rel="noopener noreferrer"><span class="k">linkedin</span> in/taranjeet-kaur</a>
+          <a class="contact-link" href="tel:+919368449986"><span class="k">phone</span> +91 93684 49986</a>
+        </div>
+
+        <form id="contactForm" novalidate class="reveal">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" maxlength="100">
+            <div class="error-msg" id="nameError"></div>
+          </div>
+          <div class="field">
+            <label for="email">Your email</label>
+            <input type="email" id="email" name="email" autocomplete="email" maxlength="150">
+            <div class="error-msg" id="emailError"></div>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" maxlength="2000"></textarea>
+            <div class="error-msg" id="messageError"></div>
+          </div>
+          <div class="submit-row">
+            <button type="submit" class="submit">Send message</button>
+            <span class="form-status" id="formStatus"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Built by Taranjeet Kaur · Pune, India
+</footer>
+
+<script>
+  // Scroll progress bar
+  window.addEventListener('scroll', function(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    document.getElementById('progressBar').style.width = scrolled + '%';
+  });
+
+  // Reveal-on-scroll
+  (function(){
+    const targets = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach(t => io.observe(t));
+  })();
+
+  // Hero typing demo — purely decorative, no data leaves the page.
+  (function(){
+    const text = "AI engineer with production RAG experience";
+    const el = document.getElementById('typedQuery');
+    const results = document.querySelectorAll('.result-row');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function revealResults(){
+      results.forEach((row, idx) => {
+        setTimeout(() => row.classList.add('show'), idx * 160);
+      });
+    }
+
+    if (reduceMotion) {
+      el.textContent = text;
+      revealResults();
+    } else {
+      let i = 0;
+      function type(){
+        if (i <= text.length) {
+          el.textContent = text.slice(0, i);
+          i++;
+          setTimeout(type, 38);
+        } else {
+          setTimeout(revealResults, 300);
+        }
+      }
+      setTimeout(type, 500);
+    }
+  })();
+
+  // Contact form — client-side validation, then a real POST to /api/send,
+  // which delivers the message via Resend. The server re-validates
+  // everything independently, so this client check is a UX nicety, not
+  // the security boundary.
+  (function(){
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    const submitBtn = form.querySelector('button.submit');
+
+    function sanitize(str){
+      return str.replace(/[\r\n]/g, ' ').replace(/[<>]/g, '').trim();
+    }
+
+    function setError(fieldId, errId, msg){
+      const field = document.getElementById(fieldId);
+      const err = document.getElementById(errId);
+      err.textContent = msg;
+      field.classList.toggle('invalid', !!msg);
+    }
+
+    function isValidEmail(v){
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    }
+
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      status.textContent = '';
+
+      const nameRaw = document.getElementById('name').value;
+      const emailRaw = document.getElementById('email').value;
+      const messageRaw = document.getElementById('message').value;
+
+      const name = sanitize(nameRaw);
+      const email = sanitize(emailRaw);
+      const message = sanitize(messageRaw);
+
+      let hasError = false;
+
+      if (!name) { setError('name','nameError','Add your name.'); hasError = true; }
+      else { setError('name','nameError',''); }
+
+      if (!email) { setError('email','emailError','Add an email so I can reply.'); hasError = true; }
+      else if (!isValidEmail(email)) { setError('email','emailError','That email address looks incomplete.'); hasError = true; }
+      else { setError('email','emailError',''); }
+
+      if (!message || message.length < 10) { setError('message','messageError','Add a message — at least 10 characters.'); hasError = true; }
+      else { setError('message','messageError',''); }
+
+      if (hasError) {
+        status.textContent = 'Fix the fields above and try again.';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.6';
+      status.textContent = 'Sending…';
+
+      try {
+        const res = await fetch('/api/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, message })
+        });
+
+        let data = {};
+        try { data = await res.json(); } catch (_) { /* non-JSON error response */ }
+
+        if (res.ok) {
+          status.textContent = 'Message sent — thanks, I\'ll get back to you soon.';
+          form.reset();
+        } else {
+          status.textContent = data.error || 'Could not send your message. Please try again.';
+        }
+      } catch (err) {
+        status.textContent = 'Network error — check your connection and try again.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
